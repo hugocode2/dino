@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #fafafa;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+/* TELA INICIAL */
+.menu {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background-image: url("img/tela inicial.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.menu-box {
+    width: 90%;
+    max-width: 520px;
+    background: rgba(0, 0, 0, 0.50);
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    color: white;
+}
+
+.menu-box h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.subtitle {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #f1f1f1;
+}
+
+.dino-logo {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    object-fit: cover;
+}
+
+/* BOTÃO */
+#startButton {
+    margin-top: 20px;
+    padding: 14px 32px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 20px;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    transition: 0.3s;
+}
+
+#startButton:hover {
+    transform: scale(1.08);
+    background: linear-gradient(45deg, #ffb300, #f4511e);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+#startButton:active {
+    transform: scale(0.98);
+}
+}
+
+#startButton:hover {
+    background-color: #e64a19;
+    transform: scale(1.05);
+}
+
+/* TEXTO */
+#gameMessage {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffea00;
+    font-weight: bold;
+    font-size: 28px;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #ffea00,
+        0 0 20px #ff9800,
+        0 0 30px #ff5722;
+    animation: flutuar 2s ease-in-out infinite, brilho 1.5s infinite alternate;
+}
+
+@keyframes flutuar {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes brilho {
+    0% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 1;
+        text-shadow:
+            0 0 10px #fff,
+            0 0 20px #2b2a29,
+            0 0 30px #ff9800,
+            0 0 40px #ff5722;
+    }
+}
+    margin-top: 18px;
+}
+
+/* RANKING */
+#ranking {
+    margin-top: 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 15px;
+    border-radius: 14px;
+}
+
+#ranking h2 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+#ranking ol {
+    list-style-position: inside;
+    padding: 0;
+    margin: 0;
+}
+
+#ranking li {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* PONTUAÇÃO */
+#score {
+    font-size: 24px;
+    font-weight: bold;    color: #fff;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    text-shadow: 2px 2px 4px #000;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 10px 16px;
+    border-radius: 10px;
+}
+
+/* ESCONDER ELEMENTOS */
+.hidden {
+    display: none;
+}
+
+/* DINO */
+.dino {
+    width: 250px;
+    height: 125px;
+    background-image: url("img/v3.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+    transform: translateY(0);
+    z-index: 3;
+}
+
+/* OBSTÁCULO */
+.cactus {
+    position: absolute;
+    width: 150px;
+    height: 200px;
+    bottom: 0;
+    background-image: url("img/tunel 2.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+/* GAME OVER */
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #666;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* CENÁRIO DO JOGO */
+@keyframes slideright {
+    from {
+        background-position: 70000%;
+    }
+
+    to {
+        background-position: 0;
+    }
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("img/mario.png");
+    background-repeat: repeat-x;
+    background-position: 0 bottom;
+    background-size: cover;
+
+    animation: slideright 75s linear infinite;
+    z-index: -1;
+}
